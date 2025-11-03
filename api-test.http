@@ -1,0 +1,67 @@
+### CHECK EXISTING USERS
+GET http://localhost:5000/users
+
+### AUTHENTICATION WITH EXISTING USERS
+### Try logging in with existing users
+# @name loginUser1
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "shanny@example.com",
+  "password": "password123"
+}
+
+###
+# @name loginUser2
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "rukii@example.com",
+  "password": "password123"
+}
+
+###
+# @name loginUser3
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "zal@example.com",
+  "password": "password123"
+}
+
+###
+# @name loginUser4
+POST http://localhost:5000/auth/login
+Content-Type: application/json
+
+{
+  "email": "sarah@example.com",
+  "password": "password123"
+}
+
+### Store whichever token works
+@authToken = {{loginUser1.response.body.access_token}}
+
+### PROTECTED ROUTES
+### Test authentication first
+GET http://localhost:5000/users
+Authorization: Bearer {{authToken}}
+
+### If authentication works, continue with other routes
+GET http://localhost:5000/posts
+Authorization: Bearer {{authToken}}
+
+GET http://localhost:5000/comments
+Authorization: Bearer {{authToken}}
+
+GET http://localhost:5000/likes
+Authorization: Bearer {{authToken}}
+
+GET http://localhost:5000/friendships
+Authorization: Bearer {{authToken}}
+
+GET http://localhost:5000/messages
+Authorization: Bearer {{authToken}}

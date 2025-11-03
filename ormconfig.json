@@ -1,0 +1,18 @@
+{
+  "type": "mssql",
+  "host": "localhost",
+  "port": 1433,
+  "username": "asha",
+  "password": "123",
+  "database": "social_media_app",
+  "entities": ["src/**/*.entity.ts"],
+  "synchronize": false,
+  "migrations": ["src/migrations/*.ts"],
+  "cli": {
+    "migrationsDir": "src/migrations"
+  },
+  "options": {
+    "encrypt": false,
+    "trustServerCertificate": true
+  }
+}
